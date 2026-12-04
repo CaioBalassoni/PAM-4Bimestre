@@ -6,8 +6,6 @@ class CepService{
 
 
   Future<List<Endereco>> buscarEnderecos(String cep) async{
-    
-    List<Endereco> listaEnderecos = [];
 
     final urlBusca = 
       'https://viacep.com.br/ws/$cep/json/';
@@ -15,8 +13,12 @@ class CepService{
     final responseBusca = 
       await http.get(Uri.parse(urlBusca));
 
+    print(responseBusca);
+
     final dadosBusca = 
       json.decode(responseBusca.body);
+
+    print(dadosBusca);
 
     if (dadosBusca['Search'] != null){
 
@@ -24,9 +26,7 @@ class CepService{
 
 
       }
-      return dadosBusca['Search']
-        .map<Endereco>((json) => Endereco.fromJson(json))
-        .toList();
+      return dadosBusca;
     }
 
   }

@@ -22,14 +22,14 @@ class Endereco {
 
   factory Endereco.fromJson(Map<String, dynamic> json){
     return Endereco(
-      cep: json["CEP"] ?? "",
-      logradouro: json["Logradouro"] ?? "",
-      complemento: json["Complemento"] ?? "",
-      bairro: json["Bairro"] ?? "",
-      localidade: json["Localidade"] ?? "",
-      uf: json["UF"] ?? "",
-      estado: json["Estado"] ?? "",
-      regiao: json["Região"] ?? "",
+      cep: json["cep"] ?? "",
+      logradouro: json["logradouro"] ?? "",
+      complemento: json["complemento"] ?? "",
+      bairro: json["bairro"] ?? "",
+      localidade: json["localidade"] ?? "",
+      uf: json["uf"] ?? "",
+      estado: json["estado"] ?? "",
+      regiao: json["regiao"] ?? "",
     );
   }
 }
