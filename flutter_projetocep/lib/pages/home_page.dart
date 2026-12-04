@@ -16,7 +16,16 @@ final TextEditingController controller =
 
     final CepService service = CepService();
 
-    List<Endereco> enderecos = [];
+    Endereco endereco = Endereco(
+      cep: '',
+      logradouro: '',
+      complemento: '',
+      bairro: '',
+      localidade: '',
+      uf: '',
+      estado: '',
+      regiao: '',
+    );
 
     bool carregando = false;
 
@@ -26,10 +35,7 @@ final TextEditingController controller =
         carregando = true;
       });
 
-      enderecos = 
-        await service.buscarEnderecos(
-          controller.text,
-        );
+      endereco = await service.buscarEnderecos(controller.text);
 
       setState(() {
         carregando = false;
@@ -63,9 +69,9 @@ final TextEditingController controller =
               const CircularProgressIndicator(),
             Expanded(
               child: ListView.builder(
-                itemCount: enderecos.length,
+                itemCount: 1,
                 itemBuilder: (context, index) {
-                  final endereco = enderecos[index];
+                  // final endereco = enderecos[index];
                   return Card(
                     elevation: 4,
                     margin:

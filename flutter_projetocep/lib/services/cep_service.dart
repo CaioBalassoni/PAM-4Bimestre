@@ -5,7 +5,7 @@ import '../models/endereco.dart';
 class CepService{
 
 
-  Future<List<Endereco>> buscarEnderecos(String cep) async{
+  Future<Endereco> buscarEnderecos(String cep) async{
 
     final urlBusca = 
       'https://viacep.com.br/ws/$cep/json/';
@@ -15,10 +15,10 @@ class CepService{
 
     print(responseBusca);
 
-    final dadosBusca = 
+    final Map<String, dynamic> dadosBusca = 
       json.decode(responseBusca.body);
 
-    print(dadosBusca);
+    print(responseBusca);
 
     if (dadosBusca['Search'] != null){
 
@@ -26,7 +26,7 @@ class CepService{
 
 
       }
-      return dadosBusca;
+      return Endereco.fromJson(dadosBusca);
     }
 
   }
